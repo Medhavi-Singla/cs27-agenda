@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CULytics Summit 2027 – Event Agenda</title>
+<style>
+  :root{
+    --navy:#37005C; --navy-2:#52107F; --teal:#7B2CBF; --teal-soft:#f1e8f8;
+    --ink:#241a2e; --muted:#6b5f78; --line:#e6dfee; --bg:#f8f5fb; --card:#ffffff;
+    --break:#f3eef8; --accent:#f2a900;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  header.hero{background:linear-gradient(135deg,#2a0047,var(--navy) 45%,#6a1fa3);color:#fff;padding:56px 20px 48px;text-align:center}
+  .hero .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:#f6c945;font-weight:600}
+  .hero h1{margin:10px 0 8px;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:750}
+  .hero p{margin:0 auto;max-width:640px;color:#e3d3f0}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px 64px}
+  .tz{margin:22px 0 10px;color:var(--muted);font-size:.9rem;text-align:center}
+  h2.title{text-align:center;margin:6px 0 18px;font-size:1.6rem;color:var(--navy)}
+
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 20px;border-radius:999px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s}
+  .tab:hover{border-color:var(--teal)}
+  .tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab small{display:block;font-weight:500;opacity:.8;font-size:.72rem}
+
+  .day-note{background:var(--teal-soft);border-left:4px solid var(--teal);padding:12px 16px;border-radius:8px;margin-bottom:16px;color:#4a1a73;font-size:.92rem}
+
+  .agenda{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(15,42,71,.06)}
+  .head,.row{display:grid;grid-template-columns:170px 1fr 330px;gap:0}
+  .head{background:var(--navy);color:#fff;font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .head div{padding:14px 18px}
+  .row{border-top:1px solid var(--line)}
+  .row>div{padding:18px}
+  .time{font-weight:700;color:var(--navy);font-size:.93rem;white-space:nowrap}
+  .time span{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .s-title{font-weight:700;font-size:1.02rem;color:var(--navy);margin:0 0 4px}
+  .s-sub{color:var(--muted);font-size:.9rem;margin:0}
+  .tag{display:inline-block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:#5a1d8f;margin-bottom:6px}
+  .tag.keynote{background:#fff3d1;color:#8a5f00}
+  .tag.panel{background:#e8eefc;color:#2a4aa8}
+  .tag.roundtable{background:#f3e8fb;color:#6a2aa0}
+  .tag.partner{background:#fde8ec;color:#a4254a}
+  .row.break{background:var(--break)}
+  .row.break .s-title{font-weight:600;color:#43556a}
+  .more{background:none;border:0;color:var(--teal);font-weight:600;cursor:pointer;padding:0;margin-top:6px;font-size:.88rem}
+  .desc{display:none;margin-top:8px;color:#394959;font-size:.92rem}
+  .desc.open{display:block}
+  .desc ul{margin:6px 0 0 18px;padding:0}
+
+  .speakers{display:flex;flex-direction:column;gap:12px}
+  .spk{display:flex;gap:12px;align-items:center}
+  .av{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem;background:var(--navy-2)}
+  .spk .n{font-weight:700;font-size:.95rem;line-height:1.2}
+  .spk .r{color:var(--muted);font-size:.82rem;line-height:1.3}
+  .tba{color:var(--muted);font-style:italic;font-size:.9rem}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px 40px}
+
+  @media (max-width:820px){
+    .head{display:none}
+    .row{grid-template-columns:1fr}
+    .row>div{padding:12px 18px}
+    .row>div:first-child{padding-bottom:0}
+    .row>div:last-child{padding-top:4px}
+  }
+  @media print{ .tabs{display:none} .panel-day{display:block!important;page-break-after:always} .desc{display:block} .more{display:none} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">CULytics Summit 2027</div>
+  <h1>From Data to Decisions: AI Readiness Meets Human Intelligence.</h1>
+  <p id="hero-sub"></p>
+</header>
+
+<main class="wrap">
+  <div class="tz" id="tz"></div>
+  <h2 class="title">Event Agenda</h2>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="days"></div>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+/* =====================================================================
+   EDIT THIS BLOCK ONLY – everything on the page is generated from it.
+   ===================================================================== */
+const EVENT = {
+  name: "CULytics Summit 2027",
+  tagline: "Peer-led sessions on putting analytics and AI to work in credit unions.",
+  timezone: "Date and time is shown in (UTC -04:00) America/New_York.",
+  footer: "© 2027 CULytics · Agenda subject to change."
+};
+
+/* type: "session" | "keynote" | "panel" | "roundtable" | "partner" | "break"
+   speakers: [{name, title, org, photo(optional URL)}]  – leave [] for none     */
+const RT = "Small, mentor-led discussion to turn Summit takeaways into prioritized next steps and a 30–60 day action plan.";
+const DAYS = [
+  {
+    id:"day1", label:"Day 1", date:"April 13, 2027",   /* <- placeholder date, update */
+    items:[
+      {time:"7:30 AM – 8:00 AM", type:"break", title:"Breakfast, Networking and Expo Hall", sub:"Support our sponsors by visiting their booths and engaging in meaningful conversations to learn how their solutions can help drive your future initiatives. All of our sponsors have been carefully selected based on their proven expertise, industry leadership, and strong reputation within the Credit Union industry."},
+      {time:"8:00 AM – 8:15 AM", type:"session", title:"Welcome Note", sub:"A brief welcome to attendees, an overview of the day's agenda, and an introduction to the key themes, objectives, and guiding principles that will shape the discussions and insights throughout the event.",
+        speakers:[
+{name:"Naveen Jain", title:"President and Founder", org:"CULytics", photo:"https://storage.ning.com/topology/rest/1.0/file/get/12212918695?profile=RESIZE_400x"},
+{name:"Sankul Seth", title:"Vice President, Data & Analytics", org:"PenAir Credit Union", photo:"https://storage.ning.com/topology/rest/1.0/file/get/31313628678?profile=RESIZE_930x"}]},
+      {time:"8:15 AM – 9:15 AM", type:"keynote", title:"Opening Keynote: TBD",
+        /* sub:"Where AI and analytics stand today in financial services and what it means for credit unions.", */
+        /* details:"<p>Add the full session abstract here.</p><ul><li>Key takeaway one</li><li>Key takeaway two</li></ul>", */
+        speakers:[]},
+      {time:"9:15 AM – 10:00 AM", type:"session", title:"AI Readiness with Human Intelligence", sub:"AI success is not just about technology adoption; it is about combining AI capabilities with human creativity, judgment, and expertise. Organizations that balance AI readiness with human intelligence will drive innovation, productivity, and sustainable growth.",
+        speakers:[]},
+      {time:"10:00 AM – 10:30 AM", type:"break", title:"Networking Break and Expo Hall", sub:"Support our sponsors by visiting their booths and engaging in meaningful conversations to learn how their solutions can help drive your future initiatives. All of our sponsors have been carefully selected based on their proven expertise, industry leadership, and strong reputation within the Credit Union industry."},
+      {time:"10:30 AM – 10:45 AM", type:"session", title:"Strategy to Realization: Showcasing Success",sub:"Discover how our leaders transform strategic vision into measurable business outcomes by turning ideas into action. Through real-world success stories and proven methodologies, they will demonstrate the journey from strategy to realization.",
+        speakers:[]},
+      {time:"10:45 AM – 11:45 AM", type:"panel", title:"Executive Standpoint: Is AI a Real Threat to Jobs or a Myth?", sub:"AI is not a job killer, but a transformative force that is reshaping how work gets done. Organizations that embrace AI while investing in workforce reskilling will gain a competitive advantage and unlock new opportunities for growth.",
+        speakers:[]},
+      {time:"11:45 AM – 12:30 PM", type:"roundtable", title:"Mentor Led Roundtable", sub:"Mentor Roundtables are the bridge between what you learned at the Summit and what you can actually execute back at your credit union. In a small, mentor-led discussion, you’ll bring your real-world objectives, opportunities, and constraints—budget, staffing, data readiness, governance requirements, stakeholder alignment, timelines—and work with peers to pressure-test which ideas apply (and which don’t). Together, you’ll translate key takeaways into prioritized next steps, define what to do in the next 30–60 days, and leave with a practical action plan plus reusable frameworks and templates you can take back to your organization."},
+      {time:"12:30 PM – 1:30 PM", type:"break", title:"Lunch, Networking Break and Expo Hall", sub:"Grab your Lunch. Network with attendees and checkout the exhibit booths."},
+      {time:"1:30 PM – 2:15 PM", type:"session", title:"AI, Cyber Threats & Data Privacy: Protecting Sensitive Data with Confidence", sub:"With the rise in data breaches and cyberattacks, Credit Unions must protect sensitive PCI and PII data by adopting tokenization and privacy-first security practices. Tokenization enables secure data sharing with third parties while minimizing risk, strengthening compliance, and preserving member trust.",
+        speakers:[]},
+      {time:"2:15 PM – 2:30 PM", type:"session", title:"Credit Union Case Study", speakers:[]},
+      {time:"2:30 PM – 3:00 PM", type:"session", title:"Strategy to Realization: Showcasing Success",sub:"Discover how our leaders transform strategic vision into measurable business outcomes by turning ideas into action. Through real-world success stories and proven methodologies, they will demonstrate the journey from strategy to realization.",
+        speakers:[]},
+      {time:"3:00 PM – 3:15 PM", type:"break", title:"Networking Break and Expo Hall", sub:"Support our sponsors by visiting their booths and engaging in meaningful conversations to learn how their solutions can help drive your future initiatives. All of our sponsors have been carefully selected based on their proven expertise, industry leadership, and strong reputation within the Credit Union industry."},
+      {time:"3:15 PM – 4:15 PM", type:"session", title:"AI Meets Human Intelligence: Credit Union Leaders Share Their Journey",
+        sub:"Hear firsthand from Credit Union leaders as they share how AI is transforming operations, enhancing member experiences, and driving innovation, while maintaining the critical role of human judgment, governance, and trust. Discover practical lessons, successes, and strategies for keeping humans at the center of AI adoption.", speakers:[]},
+      {time:"4:15 PM – 4:55 PM", type:"roundtable", title:"Mentor Led Roundtable", sub: "Mentor Roundtables are the bridge between what you learned at the Summit and what you can actually execute back at your credit union. In a small, mentor-led discussion, you’ll bring your real-world objectives, opportunities, and constraints—budget, staffing, data readiness, governance requirements, stakeholder alignment, timelines—and work with peers to pressure-test which ideas apply (and which don’t). Together, you’ll translate key takeaways into prioritized next steps, define what to do in the next 30–60 days, and leave with a practical action plan plus reusable frameworks and templates you can take back to your organization."},
+      {time:"4:55 PM – 5:00 PM", type:"session", title:"Wrap Up for Day 1", speakers:[]},
+      {time:"5:00 PM – 7:00 PM", type:"break", title:"Networking and Cocktail Reception"}
+    ]
+  },
+  {
+    id:"day2", label:"Day 2", date:"April 14, 2027",
+    items:[
+      {time:"7:30 AM – 8:00 AM", type:"break", title:"Breakfast, Networking and Expo Hall", sub:"Support our sponsors by visiting their booths and engaging in meaningful conversations to learn how their solutions can help drive your future initiatives. All of our sponsors have been carefully selected based on their proven expertise, industry leadership, and strong reputation within the Credit Union industry."},
+      {time:"8:00 AM – 8:05 AM", type:"session", title:"Welcome to Day 2", sub:"A brief welcome to attendees, an overview of the day's agenda, and an introduction to the key themes, objectives, and guiding principles that will shape the discussions and insights throughout the event.",
+        speakers:[
+{name:"Naveen Jain", title:"President and Founder", org:"CULytics", photo:"https://storage.ning.com/topology/rest/1.0/file/get/12212918695?profile=RESIZE_400x"},
+{name:"Sankul Seth", title:"Vice President, Data & Analytics", org:"PenAir Credit Union", photo:"https://storage.ning.com/topology/rest/1.0/file/get/31313628678?profile=RESIZE_930x"}]},
+{time:"8:05 AM – 9:10 AM", type:"session", title:"Strategy to Realization: Showcasing Success",sub:"Discover how our leaders transform strategic vision into measurable business outcomes by turning ideas into action. Through real-world success stories and proven methodologies, they will demonstrate the journey from strategy to realization.", speakers:[]},
+      {time:"9:10 AM – 10:00 AM", type:"session", title:"Data First, AI Next: Creating a Trusted Foundation for Transformation", sub:"AI is only as powerful as the data behind it. Learn how standardized, trusted, and well-governed data creates the foundation for successful AI adoption, enabling smarter decisions, operational efficiency, and sustainable digital transformation.",
+        speakers:[]},
+      {time:"10:00 AM – 10:30 AM", type:"break", title:"Networking Break and Expo Hall", sub:"Support our sponsors by visiting their booths and engaging in meaningful conversations to learn how their solutions can help drive your future initiatives. All of our sponsors have been carefully selected based on their proven expertise, industry leadership, and strong reputation within the Credit Union industry."},
+      {time:"10:30 AM – 11:15 AM", type:"session", title:"AI & Automation in Action: Credit Union Use Cases That Deliver Rapid Business Value", sub:"Discover practical AI and automation use cases that Credit Unions can implement today to improve member experiences, streamline operations, reduce costs, and achieve measurable business outcomes quickly. Learn from real-world examples that demonstrate how to move from experimentation to tangible value with confidence.",
+        speakers:[]},
+      {time:"11:15 AM – 12:00 PM", type:"roundtable", title:"Mentor Led Roundtable", sub:"Mentor Roundtables are the bridge between what you learned at the Summit and what you can actually execute back at your credit union. In a small, mentor-led discussion, you’ll bring your real-world objectives, opportunities, and constraints—budget, staffing, data readiness, governance requirements, stakeholder alignment, timelines—and work with peers to pressure-test which ideas apply (and which don’t). Together, you’ll translate key takeaways into prioritized next steps, define what to do in the next 30–60 days, and leave with a practical action plan plus reusable frameworks and templates you can take back to your organization."},
+      {time:"12:00 PM – 1:00 PM", type:"break", title:"Lunch, Networking Break and Expo Hall", sub:"Grab your Lunch. Network with attendees and checkout the exhibit booths."},
+      {time:"1:00 PM – 1:30 PM", type:"session", title:"Credit Union Case Study", speakers:[]},
+      {time:"1:30 PM – 1:40 PM", type:"session", title:"Partner of the Year"},
+      {time:"1:40 PM – 2:40 PM", type:"session", title:"Personalization at Scale: Data, AI & Marketing ", sub:"Discover how Credit Unions can leverage data, AI, and automation to deliver personalized member experiences at scale. Learn practical strategies to increase engagement, improve marketing effectiveness, and strengthen member relationships through timely, relevant, and data-driven communications.", speakers:[]},
+      {time:"2:40 PM – 3:00 PM", type:"break", title:"Networking Break and Expo Hall", sub:"Support our sponsors by visiting their booths and engaging in meaningful conversations to learn how their solutions can help drive your future initiatives. All of our sponsors have been carefully selected based on their proven expertise, industry leadership, and strong reputation within the Credit Union industry."},
+      {time:"3:00 PM – 3:20 PM", type:"session", title:"Credit Union Case Study", speakers:[]},
+      {time:"3:20 PM – 3:40 PM", type:"session", title:"Prompt to Product: Accelerating Development with AI", sub:"Discover how modern AI platforms such as Claude, Copilot, and other GenAI tools are helping development teams accelerate coding, automate routine tasks, improve software quality, and scale delivery. Learn practical prompt engineering techniques, real-world use cases, and best practices for maximizing developer productivity with AI.", speakers:[]},
+      {time:"3:40 PM – 4:00 PM", type:"panel", title:"Leader Speak: Smarter Together - Human + AI", sub:"Industry leaders will share insights on moving beyond automation, empowering employees with AI, building a culture of continuous learning, and creating a workforce where human ingenuity and artificial intelligence work smarter together to shape the future of work.", speakers:[]},
+      {time:"4:00 PM – 4:30 PM", type:"roundtable", title:"Mentor Led Roundtable", sub:"Mentor Roundtables are the bridge between what you learned at the Summit and what you can actually execute back at your credit union. In a small, mentor-led discussion, you’ll bring your real-world objectives, opportunities, and constraints—budget, staffing, data readiness, governance requirements, stakeholder alignment, timelines—and work with peers to pressure-test which ideas apply (and which don’t). Together, you’ll translate key takeaways into prioritized next steps, define what to do in the next 30–60 days, and leave with a practical action plan plus reusable frameworks and templates you can take back to your organization."},
+      {time:"4:30 PM – 4:55 PM", type:"session", title:"Interactive Live Quiz: Key Takeaways from the Last Two Days of Learning", speakers:[]},
+      {time:"4:45 PM – 5:00 PM", type:"session", title:"Wrap Up", speakers:[]},
+    ]
+  },
+];
+/* ===================================================================== */
+
+const TYPE_LABEL = {keynote:"Keynote", panel:"Panel", roundtable:"Roundtable", partner:"Partner Showcase", session:"Session"};
+const COLORS = ["#37005C","#52107F","#7B2CBF","#9d4edd","#6a1fa3","#4a1a73","#8a5f00"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+
+function speakerHTML(s, i){
+  const av = s.photo
+    ? `<img class="av" src="${esc(s.photo)}" alt="${esc(s.name)}" style="object-fit:cover">`
+    : `<div class="av" style="background:${COLORS[(s.name.length+i)%COLORS.length]}">${esc(initials(s.name))}</div>`;
+  return `<div class="spk">${av}<div><div class="n">${esc(s.name)}</div><div class="r">${esc(s.title||"")}${s.org?`<br>${esc(s.org)}`:""}</div></div></div>`;
+}
+
+function rowHTML(it, idx){
+  const isBreak = it.type === "break";
+  const [start, end] = it.time.split(/\s*[–-]\s*/);
+  const tag = (!isBreak && TYPE_LABEL[it.type] && it.type!=="session") ? `<span class="tag ${it.type}">${TYPE_LABEL[it.type]}</span><br>` : "";
+  const more = it.details ? `<button class="more" data-i="${idx}">Read more ▾</button><div class="desc">${it.details}</div>` : "";
+  const spk = (it.speakers && it.speakers.length)
+    ? `<div class="speakers">${it.speakers.map(speakerHTML).join("")}</div>` : "";
+  return `<div class="row ${isBreak?"break":""}">
+    <div class="time">${esc(start)}<span>to ${esc(end||"")}</span></div>
+    <div>${tag}<p class="s-title">${esc(it.title)}</p>${it.sub?`<p class="s-sub">${esc(it.sub)}</p>`:""}${more}</div>
+    <div>${spk}</div></div>`;
+}
+
+function build(){
+  document.title = EVENT.name + " – Event Agenda";
+  $("#hero-sub").textContent = EVENT.tagline;
+  $("#tz").textContent = EVENT.timezone;
+  $("#footer").textContent = EVENT.footer;
+
+  $("#tabs").innerHTML = DAYS.map((d,i)=>
+    `<button class="tab" role="tab" id="tab-${d.id}" data-id="${d.id}" aria-selected="${i===0}"><span>${esc(d.label)}</span><small>${esc(d.date)}</small></button>`).join("");
+
+  $("#days").innerHTML = DAYS.map((d,i)=>
+    `<section class="panel-day" id="${d.id}" role="tabpanel" ${i? "hidden":""}>
+      ${d.note?`<div class="day-note">${esc(d.note)}</div>`:""}
+      <div class="agenda">
+        <div class="head"><div>Time</div><div>Session</div><div>Speaker</div></div>
+        ${d.items.map(rowHTML).join("")}
+      </div></section>`).join("");
+
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show(b.dataset.id)));
+  document.querySelectorAll(".more").forEach(b=>b.addEventListener("click",()=>{
+    const d=b.nextElementSibling; const open=d.classList.toggle("open");
+    b.textContent = open ? "Show less ▴" : "Read more ▾";
+  }));
+  const start = DAYS.find(d=>"#"+d.id===location.hash)?.id || DAYS[0].id;
+  show(start);
+}
+
+function show(id){
+  DAYS.forEach(d=>{
+    const p = document.getElementById(d.id);
+    p.hidden = d.id!==id;
+    document.getElementById("tab-"+d.id).setAttribute("aria-selected", d.id===id);
+  });
+  history.replaceState(null,"","#"+id);
+}
+build();
+</script>
+</body>
+</html>
